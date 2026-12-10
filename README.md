@@ -10,10 +10,16 @@ Khung ứng dụng ASP.NET Core MVC trên .NET 10 đã chạy cục bộ. Dự �
 
 ## Cách chạy cục bộ
 
-Cài .NET 10 SDK. Mở terminal ở thư mục gốc của repo rồi chạy:
+Cài .NET 10 SDK và mở terminal ở thư mục gốc của repo.
+
+Dùng [hướng dẫn chạy với SQLite riêng](docs/SETUP_VERIFICATION.md#dựng-và-chạy-với-sqlite-riêng) khi kiểm thử trên máy hiện tại hoặc sau khi [clone sạch trên máy khác](docs/SETUP_VERIFICATION.md#clone-sạch-và-chạy-trên-máy-khác). Tại bản khung `b0e892d`, Git đang theo dõi `app.db` và lệnh cập nhật migration với cấu hình mặc định có thể làm tệp thay đổi.
+
+Các lệnh dưới đây dùng cấu hình mặc định của bản khung.
 
 ```powershell
 $project = "./src/Nhom03.OtpWeb/Nhom03.OtpWeb.csproj"
+dotnet restore $project
+dotnet build $project --no-restore
 dotnet tool restore
 dotnet ef database update --project $project
 dotnet run --project $project
@@ -22,6 +28,8 @@ dotnet run --project $project
 Mở địa chỉ xuất hiện ở dòng `Now listening on` để kiểm tra trang chủ. Nhấn `Ctrl+C` để dừng ứng dụng.
 
 Migration của Identity được lưu trong mã nguồn để mỗi thành viên dựng SQLite trên máy mình. Tệp `app.db` dùng cục bộ.
+
+Xem [ma trận kiểm thử](docs/TEST_CASES.md) để tra kết quả đã quan sát và các ca đang chờ tích hợp.
 
 ## Phân công
 
@@ -37,4 +45,4 @@ Migration của Identity được lưu trong mã nguồn để mỗi thành viê
 
 Khung dự án → mật khẩu → OTP → giao diện → kiểm thử đầu cuối.
 
-Sau khi mật khẩu đúng, ứng dụng tạo trạng thái chờ có thời hạn. Trang cá nhân chỉ mở sau khi máy chủ xác minh OTP thành công.
+Trong luồng mục tiêu sau tích hợp, khi mật khẩu đúng, ứng dụng tạo trạng thái chờ có thời hạn. Trang cá nhân chỉ mở sau khi máy chủ xác minh OTP thành công.
