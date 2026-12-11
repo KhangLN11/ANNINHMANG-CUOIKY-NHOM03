@@ -1,0 +1,19 @@
+@model Nhom03.OtpWeb.Models.AuthenticatorSetupViewModel
+@{
+    ViewData["Title"] = "Liên kết Authenticator";
+}
+
+<h1>Liên kết Authenticator</h1>
+<p>Dùng Google Authenticator, Microsoft Authenticator hoặc ứng dụng TOTP tương thích để quét mã QR.</p>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<img src="@Model.QrCodeDataUrl" alt="Mã QR thiết lập Authenticator" width="240" height="240" />
+<p>Nếu không quét được, nhập khóa này thủ công: <code>@Model.ManualEntryKey</code></p>
+<form asp-action="SetupAuthenticator" method="post">
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Xác nhận liên kết</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

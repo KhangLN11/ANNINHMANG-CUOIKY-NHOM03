@@ -1,0 +1,17 @@
+@model Nhom03.OtpWeb.Models.VerifyOtpViewModel
+@{
+    ViewData["Title"] = "Xác minh OTP";
+}
+
+<h1>Xác minh OTP</h1>
+<p>Nhập mã 6 chữ số hiện tại từ ứng dụng Authenticator.</p>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="VerifyOtp" method="post">
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
