@@ -10,26 +10,18 @@ Khung ứng dụng ASP.NET Core MVC trên .NET 10 đã chạy cục bộ. Dự �
 
 ## Cách chạy cục bộ
 
-Cài .NET 10 SDK và mở terminal ở thư mục gốc của repo.
+Cài .NET 10 SDK và mở terminal tại thư mục gốc của repo. Các lệnh sau dùng được trong Git Bash và PowerShell.
 
-Dùng [hướng dẫn chạy với SQLite riêng](docs/SETUP_VERIFICATION.md#dựng-và-chạy-với-sqlite-riêng) khi kiểm thử trên máy hiện tại hoặc sau khi [clone sạch trên máy khác](docs/SETUP_VERIFICATION.md#clone-sạch-và-chạy-trên-máy-khác). Tại bản khung `b0e892d`, Git đang theo dõi `app.db` và lệnh cập nhật migration với cấu hình mặc định có thể làm tệp thay đổi.
-
-Các lệnh dưới đây dùng cấu hình mặc định của bản khung.
-
-```powershell
-$project = "./src/Nhom03.OtpWeb/Nhom03.OtpWeb.csproj"
-dotnet restore $project
-dotnet build $project --no-restore
+```bash
 dotnet tool restore
-dotnet ef database update --project $project
-dotnet run --project $project
+dotnet dev-certs https --trust
+dotnet ef database update --project ./src/Nhom03.OtpWeb/Nhom03.OtpWeb.csproj
+dotnet run --project ./src/Nhom03.OtpWeb/Nhom03.OtpWeb.csproj --launch-profile https
 ```
 
-Mở địa chỉ xuất hiện ở dòng `Now listening on` để kiểm tra trang chủ. Nhấn `Ctrl+C` để dừng ứng dụng.
+Nếu Windows hỏi có tin cậy chứng chỉ phát triển HTTPS hay không, chọn **Yes**. Khi terminal báo `Now listening on`, mở **https://localhost:7173**. Dùng địa chỉ HTTPS khi kiểm tra đăng nhập và OTP vì cookie phiên chờ yêu cầu kết nối bảo mật.
 
-Migration của Identity được lưu trong mã nguồn để mỗi thành viên dựng SQLite trên máy mình. Tệp `app.db` dùng cục bộ.
-
-Xem [ma trận kiểm thử](docs/TEST_CASES.md) để tra kết quả đã quan sát và các ca đang chờ tích hợp.
+EF Core dựng hoặc cập nhật SQLite từ migration. Mỗi máy dùng một tệp `app.db` cục bộ. Nhấn `Ctrl+C` để dừng ứng dụng.
 
 ## Phân công
 
