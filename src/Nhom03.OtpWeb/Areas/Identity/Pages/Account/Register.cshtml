@@ -1,0 +1,17 @@
+@page
+@model Nhom03.OtpWeb.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+<h1>Đăng ký</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
+    <label asp-for="Password" class="form-label"></label>
+    <input asp-for="Password" class="form-control mb-3" autocomplete="new-password" />
+    <p>Từ 8 đến 128 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</p>
+    <label asp-for="ConfirmPassword" class="form-label"></label>
+    <input asp-for="ConfirmPassword" class="form-control mb-3" autocomplete="new-password" />
+    <button type="submit" class="btn btn-primary">Đăng ký</button>
+</form>
