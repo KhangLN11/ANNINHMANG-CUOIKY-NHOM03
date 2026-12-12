@@ -20,3 +20,12 @@ public sealed class VerifyOtpViewModel
     [Display(Name = "Mã xác thực")]
     public string Code { get; set; } = string.Empty;
 }
+
+public sealed class ProfileViewModel
+{
+    public string UserId { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string UserName { get; set; } = string.Empty;
+    public bool TwoFactorEnabled { get; set; }
+    public bool EmailConfirmed { get; set; }
+}

@@ -3,12 +3,59 @@
 @{
     ViewData["Title"] = "Đăng nhập";
 }
-<h1>Đăng nhập</h1>
-<form method="post" class="col-md-6">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Email" class="form-label"></label>
-    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
-    <label asp-for="Password" class="form-label"></label>
-    <input asp-for="Password" class="form-control mb-3" autocomplete="current-password" />
-    <button type="submit" class="btn btn-primary">Đăng nhập</button>
-</form>
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-cyber p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="icon-neon-cyan mb-3">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <div>
+                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill px-3 py-1 mb-2">
+                        BƯỚC 1 / 2 · XÁC THỰC MẬT KHẨU
+                    </span>
+                </div>
+                <h1 class="h3 fw-bold text-white mb-1">Đăng nhập 3egis</h1>
+                <p class="text-cyber-muted small mb-0">Xác minh danh tính trước khi chuyển sang bước OTP</p>
+            </div>
+
+            <form method="post">
+                <div asp-validation-summary="All" class="alert alert-danger rounded-3 py-2 small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold small text-cyber-muted">Địa chỉ Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text input-group-text-cyber"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Email" class="form-control form-control-cyber border-start-0" autocomplete="username" placeholder="name@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label fw-semibold small text-cyber-muted"></label>
+                    <div class="input-group">
+                        <span class="input-group-text input-group-text-cyber"><i class="bi bi-key"></i></span>
+                        <input asp-for="Password" class="form-control form-control-cyber border-start-0" autocomplete="current-password" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-cyber-primary btn-lg py-2.5">
+                        Tiếp tục sang bước OTP <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+
+                <div class="text-center small pt-3 border-top border-secondary border-opacity-25">
+                    <span class="text-cyber-muted">Chưa có tài khoản?</span>
+                    <a asp-page="./Register" class="text-info text-decoration-none fw-bold ms-1">Tạo tài khoản mới</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

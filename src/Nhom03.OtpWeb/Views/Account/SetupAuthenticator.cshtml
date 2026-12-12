@@ -3,17 +3,109 @@
     ViewData["Title"] = "Liên kết Authenticator";
 }
 
-<h1>Liên kết Authenticator</h1>
-<p>Dùng Google Authenticator, Microsoft Authenticator hoặc ứng dụng TOTP tương thích để quét mã QR.</p>
-<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-<img src="@Model.QrCodeDataUrl" alt="Mã QR thiết lập Authenticator" width="240" height="240" />
-<p>Nếu không quét được, nhập khóa này thủ công: <code>@Model.ManualEntryKey</code></p>
-<form asp-action="SetupAuthenticator" method="post">
-    <div class="mb-3">
-        <label asp-for="Code" class="form-label"></label>
-        <input asp-for="Code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
-        <span asp-validation-for="Code" class="text-danger"></span>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card-cyber p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="icon-neon-cyan mb-3">
+                    <i class="bi bi-qr-code-scan"></i>
+                </div>
+                <div>
+                    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 rounded-pill px-3 py-1 mb-2">
+                        BƯỚC 2 / 2 · LIÊN KẾT AUTHENTICATOR
+                    </span>
+                </div>
+                <h1 class="h3 fw-bold text-white mb-1">Quét mã QR bảo mật</h1>
+                <p class="text-cyber-muted small mb-0">
+                    Dùng <strong class="text-white">Google Authenticator</strong> hoặc <strong class="text-white">Microsoft Authenticator</strong> để quét mã.
+                </p>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 py-2 small" role="alert"></div>
+
+            <div class="text-center panel-inner-cyber p-4 mb-4">
+                @if (!string.IsNullOrWhiteSpace(Model.QrCodeDataUrl))
+                {
+                    <div class="d-inline-block bg-white p-3 rounded-4 mb-3" style="box-shadow: 0 0 32px rgba(6, 182, 212, 0.35);">
+                        <img src="@Model.QrCodeDataUrl" alt="Mã QR thiết lập Authenticator" class="img-fluid" width="200" height="200" />
+                    </div>
+                }
+                <div class="small text-cyber-muted mb-2">Hoặc nhập khóa thủ công vào ứng dụng:</div>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background: rgba(23, 33, 61, 0.85); border: 1px solid rgba(56, 189, 248, 0.28);">
+                    <code id="manualKeyText" class="fs-6 fw-bold text-info user-select-all">@Model.ManualEntryKey</code>
+                    <button type="button" class="btn btn-sm btn-cyber-outline py-1 px-2" onclick="copySecretKey()" title="Sao chép khóa">
+                        <i id="copyIcon" class="bi bi-clipboard"></i>
+                    </button>
+                </div>
+            </div>
+
+            <form asp-action="SetupAuthenticator" method="post">
+                <input asp-for="Code" type="hidden" id="hiddenSetupCode" />
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold small text-center text-cyber-muted d-block mb-3">
+                        Nhập mã 6 chữ số trên điện thoại để xác nhận liên kết
+                    </label>
+                    <div class="otp-digits-wrapper" id="setupOtpBoxes">
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" autofocus />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <span class="otp-separator">-</span>
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                    </div>
+                    <span asp-validation-for="Code" class="text-danger small d-block text-center mt-2"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-cyber-primary btn-lg py-2.5">
+                        <i class="bi bi-check-circle-fill me-2"></i>Xác nhận liên kết &amp; Kích hoạt
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-    <button type="submit" class="btn btn-primary">Xác nhận liên kết</button>
-</form>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function copySecretKey() {
+            const key = document.getElementById('manualKeyText').innerText;
+            navigator.clipboard.writeText(key).then(() => {
+                const icon = document.getElementById('copyIcon');
+                icon.className = 'bi bi-check2 text-success';
+                setTimeout(() => icon.className = 'bi bi-clipboard', 2000);
+            });
+        }
+
+        (function () {
+            const boxes = Array.from(document.querySelectorAll('#setupOtpBoxes .otp-digit-box'));
+            const hiddenInput = document.getElementById('hiddenSetupCode');
+
+            function syncCode() {
+                hiddenInput.value = boxes.map(b => b.value).join('');
+            }
+
+            boxes.forEach((box, idx) => {
+                box.addEventListener('input', (e) => {
+                    const val = e.target.value.replace(/\D/g, '');
+                    e.target.value = val.slice(-1);
+                    syncCode();
+                    if (e.target.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+                });
+                box.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+                });
+                box.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                    pasted.split('').forEach((ch, i) => { if (boxes[i]) boxes[i].value = ch; });
+                    syncCode();
+                    boxes[Math.min(pasted.length, boxes.length - 1)].focus();
+                });
+            });
+        })();
+    </script>
+}
