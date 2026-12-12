@@ -3,15 +3,87 @@
     ViewData["Title"] = "Xác minh OTP";
 }
 
-<h1>Xác minh OTP</h1>
-<p>Nhập mã 6 chữ số hiện tại từ ứng dụng Authenticator.</p>
-<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-<form asp-action="VerifyOtp" method="post">
-    <div class="mb-3">
-        <label asp-for="Code" class="form-label"></label>
-        <input asp-for="Code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
-        <span asp-validation-for="Code" class="text-danger"></span>
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-cyber p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="icon-neon-cyan mb-3">
+                    <i class="bi bi-phone-vibrate-fill"></i>
+                </div>
+                <div>
+                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill px-3 py-1 mb-2">
+                        BƯỚC 2 / 2 · XÁC THỰC ĐA YẾU TỐ
+                    </span>
+                </div>
+                <h1 class="h3 fw-bold text-white mb-1">Nhập mã OTP 6 chữ số</h1>
+                <p class="text-cyber-muted small mb-0">
+                    Mở ứng dụng Authenticator trên điện thoại và nhập mã hiện hành.
+                </p>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 py-2 small" role="alert"></div>
+
+            <form asp-action="VerifyOtp" method="post" id="verifyOtpForm">
+                <input asp-for="Code" type="hidden" id="hiddenOtpCode" />
+
+                <div class="mb-4">
+                    <div class="otp-digits-wrapper" id="otpBoxes">
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" autofocus />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <span class="otp-separator">-</span>
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                        <input type="text" class="otp-digit-box" inputmode="numeric" maxlength="1" />
+                    </div>
+                    <span asp-validation-for="Code" class="text-danger small d-block text-center mt-2"></span>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-cyber-primary btn-lg py-2.5">
+                        <i class="bi bi-unlock-fill me-2"></i>Xác nhận &amp; Vào Trang cá nhân
+                    </button>
+                </div>
+
+                <div class="text-center small pt-3 border-top border-secondary border-opacity-25">
+                    <a asp-area="Identity" asp-page="/Account/Login" class="text-cyber-muted text-decoration-none fw-medium">
+                        <i class="bi bi-arrow-left me-1"></i>Quay lại đăng nhập mật khẩu
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-    <button type="submit" class="btn btn-primary">Đăng nhập</button>
-</form>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const boxes = Array.from(document.querySelectorAll('#otpBoxes .otp-digit-box'));
+            const hiddenInput = document.getElementById('hiddenOtpCode');
+
+            function syncCode() {
+                hiddenInput.value = boxes.map(b => b.value).join('');
+            }
+
+            boxes.forEach((box, idx) => {
+                box.addEventListener('input', (e) => {
+                    const val = e.target.value.replace(/\D/g, '');
+                    e.target.value = val.slice(-1);
+                    syncCode();
+                    if (e.target.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+                });
+                box.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+                });
+                box.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                    pasted.split('').forEach((ch, i) => { if (boxes[i]) boxes[i].value = ch; });
+                    syncCode();
+                    boxes[Math.min(pasted.length, boxes.length - 1)].focus();
+                });
+            });
+        })();
+    </script>
+}

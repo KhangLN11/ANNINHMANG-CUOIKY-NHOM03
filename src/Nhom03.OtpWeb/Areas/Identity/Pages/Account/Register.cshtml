@@ -1,17 +1,68 @@
 @page
 @model Nhom03.OtpWeb.Areas.Identity.Pages.Account.RegisterModel
 @{
-    ViewData["Title"] = "Đăng ký";
+    ViewData["Title"] = "Đăng ký tài khoản";
 }
-<h1>Đăng ký</h1>
-<form method="post" class="col-md-6">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Email" class="form-label"></label>
-    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
-    <label asp-for="Password" class="form-label"></label>
-    <input asp-for="Password" class="form-control mb-3" autocomplete="new-password" />
-    <p>Từ 8 đến 128 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</p>
-    <label asp-for="ConfirmPassword" class="form-label"></label>
-    <input asp-for="ConfirmPassword" class="form-control mb-3" autocomplete="new-password" />
-    <button type="submit" class="btn btn-primary">Đăng ký</button>
-</form>
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-cyber p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="icon-neon-indigo mb-3">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h1 class="h3 fw-bold text-white mb-1">Tạo tài khoản mới</h1>
+                <p class="text-cyber-muted small mb-0">Đăng ký định danh để thiết lập bảo mật hai lớp (2FA)</p>
+            </div>
+
+            <form method="post">
+                <div asp-validation-summary="All" class="alert alert-danger rounded-3 py-2 small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold small text-cyber-muted">Địa chỉ Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text input-group-text-cyber"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Email" class="form-control form-control-cyber border-start-0" autocomplete="username" placeholder="name@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold small text-cyber-muted"></label>
+                    <div class="input-group">
+                        <span class="input-group-text input-group-text-cyber"><i class="bi bi-key"></i></span>
+                        <input asp-for="Password" class="form-control form-control-cyber border-start-0" autocomplete="new-password" placeholder="••••••••" />
+                    </div>
+                    <div class="form-text text-cyber-muted small mt-1">
+                        <i class="bi bi-info-circle text-info me-1"></i>Từ 8–128 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label fw-semibold small text-cyber-muted"></label>
+                    <div class="input-group">
+                        <span class="input-group-text input-group-text-cyber"><i class="bi bi-check2-circle"></i></span>
+                        <input asp-for="ConfirmPassword" class="form-control form-control-cyber border-start-0" autocomplete="new-password" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-cyber-primary btn-lg py-2.5">
+                        Đăng ký &amp; Thiết lập QR <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+
+                <div class="text-center small pt-3 border-top border-secondary border-opacity-25">
+                    <span class="text-cyber-muted">Đã có tài khoản 3egis?</span>
+                    <a asp-page="./Login" class="text-info text-decoration-none fw-bold ms-1">Đăng nhập ngay</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

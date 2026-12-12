@@ -143,4 +143,41 @@ public sealed class AccountController : Controller
         await _signInManager.SignInAsync(user, isPersistent: false);
         return RedirectToAction("Index", "Home");
     }
+
+    [Authorize]
+    [HttpGet("Profile")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Profile()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null)
+            return Challenge();
+
+        var twoFactorEnabled = await _userManager.GetTwoFactorEnabledAsync(user);
+        return View(new ProfileViewModel
+        {
+            UserId = user.Id,
+            Email = user.Email ?? string.Empty,
+            UserName = user.UserName ?? string.Empty,
+            TwoFactorEnabled = twoFactorEnabled,
+            EmailConfirmed = user.EmailConfirmed
+        });
+    }
+
+    [HttpPost("Logout")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        PendingOtpSession.Consume(HttpContext.Session);
+        HttpContext.Session.Clear();
+        await _signInManager.SignOutAsync();
+        return RedirectToAction(nameof(LoggedOut));
+    }
+
+    [AllowAnonymous]
+    [HttpGet("LoggedOut")]
+    public IActionResult LoggedOut()
+    {
+        return View();
+    }
 }

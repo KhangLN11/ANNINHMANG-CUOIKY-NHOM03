@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Đã đăng xuất";
+}
+
+<div class="row justify-content-center py-3">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-cyber text-center p-4 p-md-5">
+            <div class="icon-neon-purple mb-3 mx-auto" style="width: 68px; height: 68px; font-size: 2rem;">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+            <div>
+                <span class="badge bg-secondary bg-opacity-25 text-light border border-secondary rounded-pill px-3 py-1 mb-3">
+                    PHIÊN LÀM VIỆC ĐÃ ĐÓNG
+                </span>
+            </div>
+            <h1 class="h3 fw-bold text-white mb-3">Bạn đã đăng xuất an toàn</h1>
+            <p class="text-cyber-muted small mb-4">
+                Cookie xác thực đã được hủy bỏ khỏi trình duyệt. Để truy cập lại Trang cá nhân, bạn cần đăng nhập bằng mật khẩu và xác minh mã OTP mới.
+            </p>
+            <div class="d-grid gap-2">
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-cyber-primary btn-lg py-2.5">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập lại
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-cyber-outline">
+                    Về trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>dotnet run --project ./src/Nhom03.OtpWeb/Nhom03.OtpWeb.csproj --launch-profile https

@@ -2,6 +2,29 @@
     ViewData["Title"] = "Đã liên kết Authenticator";
 }
 
-<h1>Đã liên kết Authenticator</h1>
-<p>Tài khoản đã bật xác thực hai yếu tố. Lần đăng nhập tiếp theo sẽ cần mã OTP hiện tại.</p>
-<a asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication" class="btn btn-primary">Quản lý xác thực hai yếu tố</a>
+<div class="row justify-content-center py-3">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-cyber text-center p-4 p-md-5">
+            <div class="icon-neon-cyan mb-3 mx-auto text-success" style="width: 68px; height: 68px; font-size: 2rem; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.14);">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 rounded-pill px-3 py-1 mb-3">
+                    KÍCH HOẠT 2FA THÀNH CÔNG
+                </span>
+            </div>
+            <h1 class="h3 fw-bold text-white mb-3">Tài khoản đã được bảo vệ!</h1>
+            <p class="text-cyber-muted small mb-4">
+                Ứng dụng Authenticator đã liên kết thành công. Từ lần đăng nhập sau, bạn sẽ cần nhập mã OTP 6 chữ số để truy cập Trang cá nhân.
+            </p>
+            <div class="d-grid gap-2">
+                <a asp-controller="Account" asp-action="Profile" class="btn btn-cyber-primary btn-lg py-2.5">
+                    <i class="bi bi-person-badge me-2"></i>Mở Trang cá nhân ngay
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-cyber-outline">
+                    Về trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
