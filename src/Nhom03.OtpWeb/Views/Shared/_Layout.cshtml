@@ -1,51 +1,58 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@{
+    var scene = ViewData["AthenaScene"] as string ?? "login";
+    var sector = scene switch
+    {
+        "register" => 2,
+        "enroll" or "otp" => 3,
+        "profile" => 4,
+        _ => 1
+    };
+    var animate = ViewData.ModelState.ErrorCount == 0 ? "true" : "false";
+}
+<!DOCTYPE html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Nhom03.OtpWeb</title>
-    <script type="importmap"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · 3egis</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Nhom03.OtpWeb.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/3egis.css" asp-append-version="true" />
+    <script src="~/js/athena.js" asp-append-version="true" defer blocking="render"></script>
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Nhom03.OtpWeb</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
+<body data-scene="@scene" data-sector="@sector" data-animate="@animate">
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+    <div class="temple-backdrop" aria-hidden="true"></div>
+    <div class="aegis-shell">
+        <header class="brand-header">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <img class="brand-shield" src="~/images/3egis-shield.png" asp-append-version="true"
+                     alt="" width="44" height="44" />
+                <span>3egis</span>
+            </a>
+            <span class="brand-purpose">Xác thực OTP</span>
+        </header>
+        <partial name="_AthenaWheel" model="sector" />
+        <div class="temple-frame">
+            <div class="temple-architecture" aria-hidden="true">
+                <div class="temple-pediment"></div>
+                <div class="temple-column temple-column-left"></div>
+                <div class="temple-column temple-column-right"></div>
+                <div class="temple-steps"></div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Nhom03.OtpWeb - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <main id="main-content" class="aegis-content" tabindex="-1">
+                <div class="aegis-body">
+                    @RenderBody()
+                </div>
+                <div class="marble-turn" aria-hidden="true">
+                    @for (var slat = 0; slat < 6; slat++)
+                    {
+                        <span style="--slat: @slat"></span>
+                    }
+                </div>
+            </main>
         </div>
-    </footer>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

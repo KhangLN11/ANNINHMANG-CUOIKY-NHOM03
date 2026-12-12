@@ -4,11 +4,16 @@
     ViewData["Title"] = "Đăng nhập";
 }
 <h1>Đăng nhập</h1>
-<form method="post" class="col-md-6">
+<form method="post">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Email" class="form-label"></label>
-    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
-    <label asp-for="Password" class="form-label"></label>
-    <input asp-for="Password" class="form-control mb-3" autocomplete="current-password" />
+    <div class="aegis-field">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="username" />
+    </div>
+    <div class="aegis-field">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+    </div>
     <button type="submit" class="btn btn-primary">Đăng nhập</button>
 </form>
+<p class="aegis-secondary"><a asp-page="./Register">Tạo tài khoản</a></p>

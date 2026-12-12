@@ -1,17 +1,25 @@
 @page
 @model Nhom03.OtpWeb.Areas.Identity.Pages.Account.RegisterModel
 @{
-    ViewData["Title"] = "Đăng ký";
+    ViewData["Title"] = "Tạo tài khoản";
+    ViewData["AthenaScene"] = "register";
 }
-<h1>Đăng ký</h1>
-<form method="post" class="col-md-6">
+<h1>Tạo tài khoản</h1>
+<form method="post">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Email" class="form-label"></label>
-    <input asp-for="Email" class="form-control mb-3" autocomplete="username" />
-    <label asp-for="Password" class="form-label"></label>
-    <input asp-for="Password" class="form-control mb-3" autocomplete="new-password" />
-    <p>Từ 8 đến 128 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</p>
-    <label asp-for="ConfirmPassword" class="form-label"></label>
-    <input asp-for="ConfirmPassword" class="form-control mb-3" autocomplete="new-password" />
-    <button type="submit" class="btn btn-primary">Đăng ký</button>
+    <div class="aegis-field">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="username" />
+    </div>
+    <div class="aegis-field">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control" autocomplete="new-password" aria-describedby="password-hint" />
+        <small id="password-hint" class="aegis-hint">Từ 8 đến 128 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</small>
+    </div>
+    <div class="aegis-field">
+        <label asp-for="ConfirmPassword" class="form-label"></label>
+        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+    </div>
+    <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
 </form>
+<p class="aegis-secondary"><a asp-page="./Login">Đã có tài khoản? Đăng nhập</a></p>

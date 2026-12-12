@@ -1,0 +1,32 @@
+@model int
+@{
+    string[] poses = ["login", "register", "otp", "profile"];
+}
+<div class="wheel-viewport" aria-hidden="true">
+    <div class="bronze-wheel">
+        <div class="wheel-rotor">
+            @for (var slot = 0; slot < poses.Length; slot++)
+            {
+                var source = $"~/images/athena/athena-{poses[slot]}.webp";
+                <div class="wheel-sector @(slot + 1 == Model ? "is-current" : "")" style="--slot: @slot">
+                    <img src="@source" asp-append-version="true" alt="" decoding="async" />
+                </div>
+            }
+        </div>
+        <svg class="wheel-rim" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <path id="bronze-key" d="M-23 0h15v-10H5v5h-8v14h23V-2h6" />
+            </defs>
+            <circle cx="500" cy="500" r="493" stroke="#ca884e" stroke-width="5" />
+            <circle cx="500" cy="500" r="484" stroke="#44241a" stroke-width="3" />
+            <circle cx="500" cy="500" r="458" stroke="#ebae73" stroke-width="3" />
+            <circle cx="500" cy="500" r="447" stroke="#402219" stroke-width="6" />
+            <g stroke="#f1ad6c" stroke-width="3" stroke-linejoin="round">
+                @for (var key = 0; key < 60; key++)
+                {
+                    <use href="#bronze-key" x="500" y="29" transform="rotate(@(key * 6) 500 500)" />
+                }
+            </g>
+        </svg>
+    </div>
+</div>
