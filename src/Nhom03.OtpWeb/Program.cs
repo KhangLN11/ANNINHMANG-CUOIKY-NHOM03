@@ -11,7 +11,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+    {
+        // Local demo has no email sender. Enrollment verifies the second factor.
+        options.SignIn.RequireConfirmedAccount = false;
+        options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 8;
+    })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 builder.Services.AddDistributedMemoryCache();
@@ -24,7 +30,12 @@ builder.Services.AddSession(options =>
 });
 builder.Services.AddSingleton<ITotpReplayGuard, InMemoryTotpReplayGuard>();
 builder.Services.AddScoped<ITotpService, TotpService>();
-builder.Services.AddControllersWithViews();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "__Host-3egis.Auth";
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+});
+builder.Services.AddControllersWithViews(options => options.Filters.Add<CompleteEnrollment>());
 
 var app = builder.Build();
 
@@ -43,6 +54,8 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseSession();
+app.UseAuthentication();
+app.UseMiddleware<AuthenticatorEnrollment>();
 
 app.UseAuthorization();
 
