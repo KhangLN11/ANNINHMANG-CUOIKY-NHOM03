@@ -43,3 +43,10 @@ Phụ trách kiểm thử và minh chứng: Võ Khải Toàn. Mốc rà soát ng
 | 3. Chạy hành trình chính | Chạy đăng ký, đăng nhập bằng mật khẩu, liên kết QR ở vị trí do bản tích hợp quy định, OTP đúng, truy cập trang cá nhân và đăng xuất. Kiểm tra truy cập trước OTP và sau đăng xuất ngay trong hành trình. | Quan sát được ranh giới trước và sau mỗi bước xác thực. |
 | 4. Chạy ca âm và lưu dữ liệu | Chạy phần còn lại của `TC-01`–`TC-17`, ưu tiên OTP sai, mã hết hạn, mã đã dùng và phiên chờ hết hạn. Khởi động lại với cùng SQLite thử để xác nhận dữ liệu. | Ghi kết quả từng ca, kèm điều kiện thời gian cho ba ca thời hạn và mã dùng lại. |
 | 5. Chốt và diễn tập | Chạy lại ca lỗi đã được sửa trên SHA mới, rà ảnh và diễn tập theo [kịch bản demo](DEMO_SCRIPT.md). | Chạy demo tích hợp nếu các ca P0 đạt trên SHA dùng để demo. Nếu còn ca P0 chưa đạt hoặc bị chặn, dùng phương án trình bày phạm vi đã xác minh trong kịch bản. Ghi riêng kết quả máy thứ hai, ca chưa đạt và lỗi còn mở. |
+
+## Phạm vi thực hiện giai đoạn 2 · 12/12/2026
+
+- Bản sản phẩm là `origin/main@ddb6e8c`, gồm khung chạy HTTPS, đăng ký và mật khẩu của Nam, TOTP của Gia và phần nối luồng liên kết lần đầu. Nhánh ghi tài liệu vẫn là `test/demo`, đã được cập nhật lên cùng SHA trong phiên. Dựng sản phẩm từ bản clone cục bộ riêng, dùng SQLite mới ngoài repository.
+- Kiểm thử HTTP qua HTTPS ở loopback với tài khoản sinh riêng cho lần chạy, biểu mẫu và cookie thật. Đối chiếu trạng thái tài khoản trong SQLite thử khi cần. Trang quản lý Identity được dùng để quan sát ranh giới của cookie đăng nhập. Trang cá nhân 3egis và các ca đòi hỏi trang đó chờ bản của Lực.
+- Ghi riêng kết quả của Authenticator phần mềm và thao tác quét QR bằng điện thoại thật. Mốc TOTP là 30 giây, chỉ chấp nhận bước giờ máy chủ hiện tại. Mốc chờ đăng nhập là 5 phút tính từ lúc mật khẩu đúng. Ghi rõ bước thời gian và mốc hết hạn đã kiểm tra.
+- Giai đoạn 2 chốt kết quả theo [báo cáo tổng hợp](TEST_REPORT.md). Ca điện thoại thật và máy thứ hai chỉ đổi trạng thái sau khi có quan sát. Demo dùng SHA đã xác minh và trình bày rõ các chức năng vẫn đang chờ tích hợp.

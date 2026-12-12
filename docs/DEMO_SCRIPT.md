@@ -26,3 +26,9 @@ Người phụ trách: Võ Khải Toàn. Thời lượng đề xuất: 5–7 ph�
 1. Hiển thị SHA của bản khung đang chạy bằng `git rev-parse --short HEAD`. Giới thiệu .NET 10, Identity và SQLite, rồi mở trang chủ từ dòng `Now listening on`.
 2. Trình bày kết quả restore, build và migration đã quan sát ở `b0e892d`. Ghi rõ SHA, ca đã đạt, ca chưa đạt và ca còn bị chặn theo [ma trận](TEST_CASES.md).
 3. Nếu demo gặp lỗi, ghi mã ca, SHA và kết quả thực tế. Chỉ trình chiếu ảnh đã có trong [danh mục minh chứng](evidence/README.md) với đúng SHA và trạng thái được ghi.
+
+## Bản đang kiểm thử · ddb6e8c
+
+1. Mở HTTPS trên máy tính. Đăng ký tài khoản thử, đăng nhập lần đầu và dừng chia sẻ màn hình khi thiết lập Authenticator. Bản này chuyển đến màn hình liên kết sau khi mật khẩu đúng. Sau khi xác nhận liên kết, mở lại chia sẻ ở trang thông báo đã liên kết.
+2. Đăng xuất, đợi mã của Authenticator chuyển sang bước 30 giây mới, rồi đăng nhập lại. Cho thấy màn hình chờ xác minh. Tạm dừng chia sẻ khi nhập mã và trình bày trạng thái đăng nhập sau khi xác minh.
+3. Dùng trang quản lý tài khoản mặc định của Identity để minh họa quyền truy cập sau OTP và yêu cầu đăng nhập lại sau đăng xuất. Phần trang cá nhân 3egis chờ bản của Lực. Tách số liệu ca đầu cuối trong [báo cáo kiểm thử](TEST_REPORT.md).

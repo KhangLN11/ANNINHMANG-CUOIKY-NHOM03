@@ -6,7 +6,9 @@ Tên **3egis** dùng số **3** thay cho chữ **A** trong *Aegis*, gợi hình 
 
 ## Trạng thái hiện tại
 
-Khung ứng dụng ASP.NET Core MVC trên .NET 10 đã chạy cục bộ. Dự án dùng ASP.NET Core Identity để quản lý tài khoản và EF Core để làm việc với SQLite. Luồng OTP và giao diện 3egis sẽ được tích hợp ở các PR tiếp theo.
+Dự án dùng ASP.NET Core MVC trên .NET 10, ASP.NET Core Identity và EF Core với SQLite. Tại mốc kiểm thử 12/12/2026, `main@ddb6e8c` đã có đăng ký, đăng nhập bằng mật khẩu và xác minh TOTP. Trang cá nhân riêng của 3egis chờ tích hợp.
+
+Tại mốc kiểm thử, `test/demo` và `main` cùng ở `ddb6e8c`. Dùng đúng SHA sản phẩm khi thực hiện các bước của [giai đoạn 2](docs/SETUP_VERIFICATION.md#giai-đoạn-2--dựng-bản-tích-hợp). Kết quả theo từng ca nằm trong [báo cáo kiểm thử](docs/TEST_REPORT.md).
 
 ## Cách chạy cục bộ
 
