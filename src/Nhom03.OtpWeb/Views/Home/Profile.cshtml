@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Trang cá nhân";
+    ViewData["AthenaScene"] = "profile";
+}
+
+<h1>Trang cá nhân</h1>
+<p class="status-pill">✓ Đã xác thực</p>
+<dl class="profile-details">
+    <dt>Tài khoản</dt>
+    <dd class="account-name">@User.Identity?.Name</dd>
+</dl>
+<form method="post" asp-area="Identity" asp-page="/Account/Logout"
+      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+    <button type="submit" class="btn btn-primary">Đăng xuất</button>
+</form>

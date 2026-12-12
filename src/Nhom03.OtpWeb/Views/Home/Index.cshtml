@@ -1,8 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Trang chủ";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Hai bước xác thực</h1>
+<p>Đăng nhập bằng mật khẩu và mã hiện tại từ ứng dụng Authenticator.</p>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-action="Profile" class="btn btn-primary">Mở trang cá nhân</a>
+}
+else
+{
+    <div class="aegis-actions">
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Đăng nhập</a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary">Tạo tài khoản</a>
+    </div>
+}

@@ -1,17 +1,22 @@
 @model Nhom03.OtpWeb.Models.VerifyOtpViewModel
 @{
-    ViewData["Title"] = "Xác minh OTP";
+    ViewData["Title"] = "Xác thực OTP";
+    ViewData["AthenaScene"] = "otp";
 }
 
-<h1>Xác minh OTP</h1>
+<h1>Xác thực OTP</h1>
 <p>Nhập mã 6 chữ số hiện tại từ ứng dụng Authenticator.</p>
-<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 <form asp-action="VerifyOtp" method="post">
-    <div class="mb-3">
-        <label asp-for="Code" class="form-label"></label>
-        <input asp-for="Code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
-        <span asp-validation-for="Code" class="text-danger"></span>
+    <div class="aegis-field">
+        <label asp-for="Code" class="form-label">Mã 6 chữ số</label>
+        <input asp-for="Code" type="text" class="form-control aegis-otp"
+               inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-error" />
+        <span asp-validation-for="Code" id="code-error" class="text-danger" aria-live="polite"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    <button type="submit" class="btn btn-primary">Xác minh</button>
 </form>
+<div class="aegis-secondary">
+    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary">Quay lại đăng nhập</a>
+</div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

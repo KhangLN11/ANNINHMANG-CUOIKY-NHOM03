@@ -1,7 +1,11 @@
 @{
     ViewData["Title"] = "Đã liên kết Authenticator";
+    ViewData["AthenaScene"] = "enroll";
 }
 
 <h1>Đã liên kết Authenticator</h1>
 <p>Tài khoản đã bật xác thực hai yếu tố. Lần đăng nhập tiếp theo sẽ cần mã OTP hiện tại.</p>
-<a asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication" class="btn btn-primary">Quản lý xác thực hai yếu tố</a>
+<div class="aegis-actions">
+    <a asp-controller="Home" asp-action="Profile" class="btn btn-primary">Mở trang cá nhân</a>
+    <a asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication" class="btn btn-outline-primary">Quản lý xác thực hai yếu tố</a>
+</div>

@@ -8,6 +8,7 @@ using QRCoder;
 namespace Nhom03.OtpWeb.Controllers;
 
 [Route("Account")]
+[ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class AccountController : Controller
 {
     private readonly UserManager<IdentityUser> _userManager;
@@ -141,6 +142,6 @@ public sealed class AccountController : Controller
         // Remove the pending state before issuing the full authentication cookie.
         PendingOtpSession.Consume(HttpContext.Session);
         await _signInManager.SignInAsync(user, isPersistent: false);
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Profile", "Home");
     }
 }
