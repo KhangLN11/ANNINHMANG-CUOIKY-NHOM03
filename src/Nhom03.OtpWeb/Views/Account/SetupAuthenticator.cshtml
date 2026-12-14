@@ -16,6 +16,10 @@
         <label asp-for="Code" class="form-label">Mã 6 chữ số</label>
         <input asp-for="Code" type="text" class="form-control aegis-otp"
                inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-error" />
+        <div class="cycle" hidden>
+            <span>Mã thay đổi sau mỗi 30 giây</span><span class="seconds"></span>
+            <div><i></i></div>
+        </div>
         <span asp-validation-for="Code" id="code-error" class="text-danger" aria-live="polite"></span>
     </div>
     <button type="submit" class="btn btn-primary">Xác nhận liên kết</button>

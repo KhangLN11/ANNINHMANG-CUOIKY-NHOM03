@@ -4,11 +4,12 @@
     ViewData["Title"] = "Đăng nhập";
 }
 <h1>Đăng nhập</h1>
+<p>Tiếp tục với tài khoản 3egis của bạn.</p>
 <form method="post">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <div class="aegis-field">
         <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" autocomplete="username" />
+        <input asp-for="Email" placeholder="ban@example.com" class="form-control" autocomplete="username" />
     </div>
     <div class="aegis-field">
         <label asp-for="Password" class="form-label"></label>
