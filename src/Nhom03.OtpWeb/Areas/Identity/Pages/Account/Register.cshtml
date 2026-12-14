@@ -5,11 +5,12 @@
     ViewData["AthenaScene"] = "register";
 }
 <h1>Tạo tài khoản</h1>
+<p>Dùng email của bạn để đăng ký.</p>
 <form method="post">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <div class="aegis-field">
         <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" class="form-control" autocomplete="username" />
+        <input asp-for="Email" placeholder="ban@example.com" class="form-control" autocomplete="username" />
     </div>
     <div class="aegis-field">
         <label asp-for="Password" class="form-label"></label>

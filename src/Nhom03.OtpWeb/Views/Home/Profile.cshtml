@@ -1,15 +1,61 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> Users
 @{
     ViewData["Title"] = "Trang cá nhân";
     ViewData["AthenaScene"] = "profile";
+    var account = await Users.GetUserAsync(User);
+    var name = account?.UserName ?? User.Identity?.Name ?? "Thành viên";
+    var handle = name.Split('@')[0];
+    var display = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? handle;
+    var gallery = new[] { ("enroll", "Liên kết"), ("register", "Khởi tạo"), ("otp", "Hộ vệ") };
 }
-
-<h1>Trang cá nhân</h1>
-<p class="status-pill">✓ Đã xác thực</p>
-<dl class="profile-details">
-    <dt>Tài khoản</dt>
-    <dd class="account-name">@User.Identity?.Name</dd>
-</dl>
-<form method="post" asp-area="Identity" asp-page="/Account/Logout"
-      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-    <button type="submit" class="btn btn-primary">Đăng xuất</button>
-</form>
+<section class="cover-card">
+    <div class="cover"><img src="~/images/athena/athena-profile.webp" alt="" /></div>
+    <div class="identity">
+        <img class="avatar" src="~/images/3egis-shield.png" alt="" />
+        <div>
+            <h1>@display</h1>
+            <span>@@@handle · 3egis</span>
+        </div>
+        <a class="btn btn-primary" id="switch-view" href="#info">Xem thông tin</a>
+    </div>
+    <span class="aura zeus" aria-hidden="true"></span>
+    <span class="aura apollo" aria-hidden="true"></span>
+</section>
+<div class="profile-grid">
+    <section class="intro">
+        <h2>Giới thiệu</h2>
+        <p class="account-name">@account?.Email</p>
+        @if (!string.IsNullOrWhiteSpace(account?.PhoneNumber))
+        {
+            <p>@account.PhoneNumber</p>
+        }
+        <p class="status-pill">✓ Đã xác thực</p>
+        <p>Trang cá nhân riêng tư</p>
+    </section>
+    <section class="collection">
+        <nav aria-label="Nội dung trang cá nhân">
+            <a href="#gallery">Bộ sưu tập</a>
+            <a href="#info">Thông tin</a>
+        </nav>
+        <div id="gallery" class="gallery">
+            @foreach (var (pose, title) in gallery)
+            {
+                <a href="@Url.Content($"~/images/athena/athena-{pose}.webp")" aria-label="Phóng to hình Athena · @title">
+                    <img src="@Url.Content($"~/images/athena/athena-{pose}.webp")" alt="Athena · @title" />
+                </a>
+            }
+        </div>
+        <dl id="info">
+            <dt>Tài khoản</dt><dd>@name</dd>
+            <dt>Tên hiển thị</dt><dd>@display</dd>
+            <dt>Bảo mật</dt><dd class="status-pill">@(account?.TwoFactorEnabled == true ? "Đã bật xác thực hai bước" : "Chưa bật xác thực hai bước")</dd>
+        </dl>
+        <span class="aura athena" aria-hidden="true"></span>
+        <span class="aura poseidon" aria-hidden="true"></span>
+    </section>
+</div>
+<dialog aria-label="Ảnh Athena">
+    <form method="dialog"><button aria-label="Đóng ảnh" autofocus>×</button></form>
+    <img alt="" />
+</dialog>
