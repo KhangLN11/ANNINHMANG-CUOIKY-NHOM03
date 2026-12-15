@@ -9,6 +9,10 @@
     var display = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? handle;
     var gallery = new[] { ("enroll", "Liên kết"), ("register", "Khởi tạo"), ("otp", "Hộ vệ") };
 }
+@if (TempData["PasswordChanged"] is true)
+{
+    <p class="status-pill" role="status">Đã đổi mật khẩu thành công. Phiên hiện tại vẫn hoạt động.</p>
+}
 <section class="cover-card">
     <div class="cover"><img src="~/images/athena/athena-profile.webp" alt="" /></div>
     <div class="identity">
@@ -31,7 +35,7 @@
             <p>@account.PhoneNumber</p>
         }
         <p class="status-pill">✓ Đã xác thực</p>
-        <p>Trang cá nhân riêng tư</p>
+        <a asp-area="Identity" asp-page="/Account/ChangePassword">Đổi mật khẩu →</a>
     </section>
     <section class="collection">
         <nav aria-label="Nội dung trang cá nhân">
